@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Analysis Result</title>
+    <style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: #eaeaea;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .card {
+        background: rgba(20, 20, 20, 0.85);
+        padding: 30px 40px;
+        border-radius: 15px;
+        max-width: 900px;
+        width: 100%;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    h1 {
+        text-align: center;
+        color: #00e6ff;
+        margin-bottom: 10px;
+    }
+
+    .score {
+        text-align: center;
+        font-size: 36px;
+        font-weight: bold;
+        color: #00ff9c;
+        margin: 15px 0;
+    }
+
+    p {
+        text-align: center;
+        font-size: 16px;
+        color: #cccccc;
+    }
+
+    h3 {
+        margin-top: 30px;
+        color: #ffd369;
+        border-bottom: 1px solid #333;
+        padding-bottom: 5px;
+    }
+
+    ul {
+        list-style: none;
+        padding-left: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 8px;
+    }
+
+    ul li {
+        background: #1e1e1e;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 14px;
+        color: #eaeaea;
+    }
+
+    a {
+        display: inline-block;
+        margin-top: 25px;
+        text-align: center;
+        text-decoration: none;
+        color: #00e6ff;
+        font-weight: bold;
+    }
+
+    a:hover {
+        color: #00ff9c;
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>AI Resume Analysis Result</h1>
+
+    <p class="score">ATS Score: {{ ats_score }} / 100</p>
+    <p><b>Strength Level:</b> {{ strength }}</p>
+
+    <h3>Recommended Role</h3>
+    <p>{{ recommended_role }}</p>
+
+    <h3>Alternative Roles</h3>
+    <ul>
+        {% for role in alternative_roles %}
+            <li>{{ role }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Detected Skills</h3>
+    <ul>
+        {% for skill in detected_skills %}
+            <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Missing Skills</h3>
+    <ul>
+        {% for skill in missing_skills %}
+            <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+
+    <br>
+    <a href="/">Analyze Another Resume</a>
+</div>
+
+</body>
+</html>
